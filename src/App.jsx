@@ -1,11 +1,9 @@
 // import des composants
-import { BrowserRouter, Routes, Route, Link, NavLink } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Accueil from './pages/Accueil';
 import Navbar from './components/Navbar';
 import Listing from './pages/Listing';
-import RestaurantDetails from "./components/RestaurantDetails";
-import ProductDetails from "./components/ProductDetails";
-import BakeriesDetails from "./components/BakeriesDetails";
+import EstablishmentDetails from "./components/EstablishmentDetails";
 import Footer from "./components/Footer";
 
 function App() {
@@ -31,28 +29,20 @@ function App() {
           le nom "id"
         */}
 
-        <Route
-          path="/:category/:id/:slug"
-          element={<ProductDetails />}
-        ></Route>
-        <Route path="/listes/restaurant/:city" element={<Listing />}></Route>
-        {/* <Route path="/listes" element={<Listing />}></Route> */}
+        {/* Tous les établissements */}
+        <Route path="/listes" element={<Listing />}></Route>
 
-        <Route path="/listes/:category" element={<Listing />}></Route>
+        {/* Toutes les catégories*/}
+        <Route path="/listes/:categories" element={<Listing />}></Route>
 
-        {/* <Route path="/:category/:city" element={<Listing />}></Route> */}
 
-        <Route path="/listes/" element={<Listing />}></Route>
-
-        {/* <Route path="/listes/restaurants" element={<Listing />}></Route>
-
-        <Route path="/listes/boulangeries" element={<Listing />}></Route> */}
+        {/* Toutes les catégories d'une ville, pour la catégorie ça peut être restaurant, pizzeria, boulangeries, ou magasins à la place de :category, idem pour la ville*/}
+        <Route path="/listes/:categories/:city" element={<Listing />}></Route>
 
         <Route
-          path="/boulangerie/:id/:slug"
-          element={<BakeriesDetails />}
+          path="/:categories/:id/:slug"
+          element={<EstablishmentDetails />}
         ></Route>
-        <Route path="/listes/boulangerie/:city" element={<Listing />}></Route>
       </Routes>
 
       <Footer />

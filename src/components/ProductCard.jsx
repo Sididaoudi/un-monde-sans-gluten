@@ -4,6 +4,9 @@
     Si un élement n'est pas présent dans une données par exemple "prix minimum" et "prix maximum" qui est dans restaurant
 
     et qui n'est pas présent dans boulangerie alors je masque l'élément
+
+
+    ProductCard affiche les informations de chaque établissement sélectionné.
 */
 
 import { HiMiniMagnifyingGlassPlus } from "react-icons/hi2";
@@ -30,20 +33,19 @@ function ProductCard({
   tel,
   city,
   address,
-  category,
+  categories,
   Tags,
   logoCategory,
-  weekdayHours,
-  weekendHours,
+  openingHours,
 }) {
   return (
-    <article className=" bg-white shadow-xl overflow-hidden rounded-sm mb-20 ">
+    <article className="  w-full flex flex-col h-full bg-white shadow-xl overflow-hidden rounded-sm  ">
       {/* conteneur image */}
 
       <div className="relative">
         <li key={id}>
           <Link
-            to={`/restaurant/${id}/${slug}`}
+            to={`/${categories}/${id}/${slug}`}
             className="flex w-full hover:text-creme"
           >
             <img
@@ -103,9 +105,10 @@ function ProductCard({
             </span>
           </div>
           <h6
-            className={` ${minPrice ? "text-red-500 font-bold text-sm" : "hidden"}  ${maxPrice ? "text-red-500 font-bold text-sm" : "hidden"} `}
+            // className={` ${minPrice ? "text-red-500 font-bold text-sm" : "hidden"}  ${maxPrice ? "text-red-500 font-bold text-sm" : "hidden"} `}
+            className={`  ${minPrice || maxPrice ? " text-red-500 font-bold text-sm" : "hidden"}`}
           >
-            {/* {minPrice} - {maxPrice} € */}€
+            {minPrice} - {maxPrice}€
           </h6>
         </div>
 
@@ -129,11 +132,21 @@ function ProductCard({
           </li>
 
           <li className="text-base text-black flex items-center">
-            Semaine : {weekdayHours?.join(" / ")}
+            Semaine :{" "}
+            {openingHours.map((hour) =>
+              hour.hours.map((hour) => (
+                <span key={hour.open} className="flex mt-2">
+                  {hour.open.replace(":00", "h")} à{" "}
+                  {hour.close.replace(":00", "h")}
+                </span>
+              )),
+            )}
+            {open}
           </li>
 
           <li className="text-base text-black flex items-center">
-            Week-end : {weekendHours?.join(" / ")}
+            Week-end : {openingHours.map((hour) => hour.open)?.join(" / ")}
+            {open}
           </li>
         </ul>
       </div>
@@ -146,7 +159,7 @@ function ProductCard({
             src={`${import.meta.env.BASE_URL}listing/list_small_icon-1.png`}
             alt="icone restaurant"
           />
-          <span className="font-bold text-black text-sm ">{category}</span>
+          <span className="font-bold text-black text-sm ">{categories}</span>
         </div>
         {/*class="listing__item__text__info__right" */}
         <div className="text-xs font-bold pt-1 text-[#50D437] ">Ouvert</div>

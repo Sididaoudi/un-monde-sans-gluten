@@ -1,12 +1,12 @@
 import { FaFacebookF } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
-import { NavLink, Link } from "react-router-dom";
+import {Link } from "react-router-dom";
 
 
 function Footer() {
   return (
-    <section className=" bg-white">
+    <footer className=" bg-white">
       {/*container */}
       <div className="max-w-[960px] mx-auto overflow-hidden p-6">
         <div className="w-full  grid grid-cols-1 items-start sm:grid-cols-2 md:grid-cols-3 gap-4 p-3 place-content-center border-b border-solid border-[#e1e1e1]">
@@ -99,7 +99,7 @@ function Footer() {
           <p>Copyright ©2026 themewagon</p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }
 

@@ -1,20 +1,23 @@
 
 import restaurants from "../Data/Restaurants";
-import RestaurantCard from "./RestaurantCard";
+import hotels from "../Data/Hotels";
+import bakeries from "../Data/Bakeries";
+import pizzerias from "../Data/Pizzerias";
+import ProductCard from "../components/ProductCard";
+import { useState } from "react";
 
-
-// je créer ma variable let allRestaurants qui prends comme valeur mon tableau 
-
-let allRestaurants = [...restaurants]; // je copie mon tableau restaurants
-
-
-// je les affiche par ordre alphabétique
-let restaurantsByAlphabeticOrber = allRestaurants.sort((a, b) =>
-    a.name.localeCompare(b.name)
-);
 
 
 function Services() {
+  // variable d'état local
+  // au début j'affiche uniquement les restaurants
+  const [productDisplay, setProductDisplay] = useState("restaurant");
+
+
+  let allProducts = [...restaurants, ...hotels, ...bakeries, ...pizzerias]; // je fais une copie de mes tableaux
+
+  let productByAlphabeticOrber = allProducts.filter((product) => product.categories.includes(productDisplay));
+
   return (
     <section className="w-full bg-sombre py-32 overflow-hidden">
       {/* Div container */}
@@ -30,24 +33,69 @@ function Services() {
         <div className="text-center border-b-2 border-solid border-[#e1e1e1] mb-12">
           <ul className="flex flex-wrap pl-0 mb-0 text-creme">
             <li className="mb-0 mr-10">
-              <a href="">
-                <span className="mr-1 ">Restaurants</span>
-              </a>
+              <button
+                onClick={() => setProductDisplay("restaurant")}
+                className="cursor-pointer"
+              >
+                <span
+                  className={
+                    productDisplay === "restaurant"
+                      ? "  left-0 bottom-0 text-[#F23250] "
+                      : "mr-1"
+                  }
+                >
+                  Restaurants
+                </span>
+              </button>
+            </li>
+
+            <li className="mb-0 mr-10">
+              <button
+                onClick={() => setProductDisplay("pizzeria")}
+                className="cursor-pointer"
+              >
+                <span
+                  className={
+                    productDisplay === "pizzeria"
+                      ? " cursor-pointer left-0 bottom-0 text-red-500  font-semibold"
+                      : "mr-1"
+                  }
+                >
+                  Pizzeria
+                </span>
+              </button>
             </li>
             <li className="mb-0 mr-10">
-              <a href="">
-                <span className="mr-1">Pizzeria</span>
-              </a>
+              <button
+                onClick={() => setProductDisplay("boulangerie")}
+                className="cursor-pointer"
+              >
+                <span
+                  className={
+                    productDisplay === "boulangerie"
+                      ? " cursor-pointer left-0 bottom-0 text-red-500  font-semibold"
+                      : "mr-1 cursor-pointer"
+                  }
+                >
+                  Boulangeries
+                </span>
+              </button>
             </li>
             <li className="mb-0 mr-10">
-              <a href="">
-                <span className="mr-1 ">Boulangerie</span>
-              </a>
-            </li>
-            <li className="mb-0 mr-10">
-              <a href="">
-                <span className="mr-1 ">Hôtels</span>
-              </a>
+              <button
+                onClick={() => setProductDisplay("hotels")}
+                className="cursor-pointer"
+              >
+                <span
+                  className={
+                    productDisplay === "hotels"
+                      ? "cursor-pointer left-0 bottom-0 text-red-500  font-semibold"
+                      : "mr-1 "
+                  }
+                >
+                  Hôtels
+                </span>
+              </button>
             </li>
           </ul>
         </div>
@@ -59,23 +107,23 @@ function Services() {
             {/* class="row" */}
             <div>
               <ul className="max-w-7xl  mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 cursor-pointer">
-                {restaurantsByAlphabeticOrber.slice(0,6).map((restaurant) => (
-                  <li key={restaurant.id}>
-                    <RestaurantCard
-                      id={restaurant.id}
-                      slug={restaurant.slug}
-                      img={restaurant.img}
-                      name={restaurant.name}
-                      logoCategory={restaurant.logoCategory}
-                      minPrice={restaurant.minPrice}
-                      maxPrice={restaurant.maxPrice}
-                      tel={restaurant.tel}
-                      address={restaurant.address}
-                      Tags={restaurant.Tags}
-                      city={restaurant.city}
-                      weekdayHours={restaurant.weekdayHours}
-                      weekendHours={restaurant.weekendHours}
-                      category={restaurant.category}
+                {productByAlphabeticOrber.slice(0, 6).map((product) => (
+                  <li key={product.id}>
+                    <ProductCard
+                      id={product.id}
+                      slug={product.slug}
+                      img={product.img}
+                      name={product.name}
+                      logoCategory={product.logoCategory}
+                      minPrice={product.minPrice}
+                      maxPrice={product.maxPrice}
+                      tel={product.tel}
+                      address={product.address}
+                      Tags={product.Tags}
+                      city={product.city}
+                      openingHours={product.openingHours}
+                      categories={product.categories}
+                      category={productDisplay}
                     />
                   </li>
                 ))}

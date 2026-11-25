@@ -10,6 +10,9 @@ import Posts from "../components/Posts";
 import NewsLetter from "../components/NewsLetter";
 import Footer from "../components/Footer";
 
+
+// condition ? valeurSiVrai : valeurSiFaux
+
 function Accueil(id, slug, img) {
   return (
     <main>

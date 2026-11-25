@@ -5,6 +5,8 @@ import { NavLink, Link } from "react-router-dom";
 
 // import de  useLocation qui permet de lire l'URL active
 
+
+
 import { useLocation } from "react-router-dom";
 
 
@@ -22,7 +24,8 @@ function Navbar() {
 
   return (
     <header
-      className={`${pathname=== "/listes" || pathname.startsWith("/restaurant") ? "bg-[#FFFFFF] text-black shadow-md" : " bg-transparent text-white "} absolute left-0 top-0 w-full z-50 `}
+      // className={`${pathname === "/listes" || pathname.startsWith("/restaurant") ? "bg-[#FFFFFF] text-black shadow-md" : " bg-transparent text-white "} absolute left-0 top-0 w-full z-50 `}
+      className={`${pathname === "/" ? "absolute bg-transparent text-white shadow-md top-0 left-0 z-50 w-full  " : "relative bg-black text-white "} w-full`}
     >
       {/* Conteneur principal */}
       <div className="w-full px-8 py-6 mx-auto flex items-center justify-between">

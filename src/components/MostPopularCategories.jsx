@@ -31,7 +31,7 @@ function MostPopularCategories() {
               alt="Boulangerie"
               className="h-20 w-20 mx-auto"
             />
-            <h5 className="font-bold text-[#323232] mt-5 mb-1">Boulangerie</h5>
+            <h5 className="font-bold text-[#323232] mt-5 mb-1">Boulangeries</h5>
             <span className="text-sm font-semibold text-[#707070]">
               10 Boulangeries
             </span>

@@ -1,5 +1,9 @@
+// Listing décide quels établissements doivent être affichés.
+
 import restaurants from "../Data/Restaurants";
 import bakeries from "../Data/Bakeries";
+import hotels from "../Data/Hotels";
+import pizzeria from "../Data/Pizzerias";
 import ProductCard from "../components/ProductCard";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -13,7 +17,7 @@ import { FaFilter } from "react-icons/fa";
 
 import { Scrollbar } from "react-scrollbars-custom";
 
-
+// Listing affiche une liste d'établissements sous forme de cartes.
 
 function Listing() {
   /**
@@ -24,14 +28,9 @@ function Listing() {
    * Etape 3 :
    *
    */
-  // je créer ma variable let allRestaurants qui prends comme valeur mon tableau
+  // je créer ma variable allProducts qui prends comme valeur toutes mes données
 
-  let allRestaurants = [...restaurants]; // je copie mon tableau restaurants
-
-  // je copie mon tableau pour ne pas manipuler directement les données du vrai tableau
-  let allBakeries = [...bakeries];
-
-  let allProducts = [...restaurants, ...bakeries];
+  let allProducts = [...restaurants, ...bakeries, ...hotels, ...pizzeria];
 
   /*
         J'utilise params l'outil qui permet de lire
@@ -53,7 +52,7 @@ function Listing() {
     variable unique qui contiendra les données à afficher, boulangeries ou restaurants ou peu importe
   */
 
- const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   /*
   Si l'utilisateur arrive sur la page globale des listes (sans ville dans l'URL), le paramètre de ville est indéfini. 
@@ -63,8 +62,6 @@ function Listing() {
   faut conditionner le filtre : s'il y a une ville dans l'URL, tu me filtres le tableau ; s'il n'y en a pas, tu conserves tous les restaurants.
   */
 
-
-
   /*
     Si le paramètre de catégorie existe dans l'URL, tu ne 
     
@@ -72,43 +69,39 @@ function Listing() {
     
     cette catégorie.
 
-
-
   */
-  
-  let productsDisplay = allProducts;
-  
-  let paramsCity = searchParams.get("city");
-  let paramsCategory = searchParams.get("category");
-  // si la categorie existe
-  if (paramsCategory) {
-    productsDisplay = allProducts.filter(
-      (product) =>
-        product.category.toLowerCase() === paramsCategory.toLocaleLowerCase(),
-    );
-  } 
 
+  let productsDisplay = allProducts; // variable productsDisplay, elle contient tous les produits (restaurants, pizzeria etc...)
+
+  let paramsCity = searchParams.get("city");
+  let paramsCategory = searchParams.get("category"); // ici mettre "category" comme dans l'URL
+
+  // filter = crée un nouveau tableau contenant uniquement les éléments qui respectent la condition.
+  if (paramsCategory) {
+    // si le paramètre category existe, si la catégorie existe
+    productsDisplay = allProducts.filter(
+      // je parcours mon tableau qui contient tous les établissements afin de ne conserver que ceux qui correspondent à la catégorie recherchée.
+      (
+        product, // product représente l'établissement que filter() est en train d'examiner.
+      ) =>
+        // pour chaque "produit", je "prends" la propriété "catégories" qui se trouve dans "product" et je lui demande de vérifier si "productDisplay" est inclus
+        // dans la propriété "catégories"
+        // product.categories : représente le tableau des catégories associées à cet établissement. Un établissement peut avoir plusieurs catégories.
+        product.categories.includes(paramsCategory),
+    ); // ici "paramsCategory" car la catégorie affichée corresponde toujours à celle demandée dans l'URL
+  }
+
+  // filtre le résultat précédent par ville
   if (paramsCity) {
     productsDisplay = productsDisplay.filter(
       (product) =>
         product.city.toLowerCase() === paramsCity.toLocaleLowerCase(),
     );
-  } 
+  }
 
-  /*
-  
-    // Sinon je filtre
+     console.log(paramsCategory); // affiche null
+     console.log(productsDisplay); // affiche (21)
 
-  } else {
-
-    productsDisplay = allProducts.filter(
-
-      (product) => product.category.toLocaleLowerCase() === params.category,
-
-    );
-
-  
-  */
 
   // compte le nombre de restaurants boulangeries etc...
   let numberOfProducts = productsDisplay.length;
@@ -119,11 +112,11 @@ function Listing() {
   const [selectedValue, setSelectedValue] = useState("");
 
   // extrait uniquement les catégories
-  let listCategories = allCategories.map((option) =>
-    option.category.toLowerCase(),
-  );
+  // let listCategories = allCategories.map((option) =>
+  //   option.category.toLowerCase(),
+  // );
 
-  let categoriesWithoutDuplicate = [...new Set(listCategories)];
+  // let categoriesWithoutDuplicate = [...new Set(listCategories)];
 
   return (
     <section className=" mt-[160px]  h-[calc(100vh-160px)] bg-[#0B0C0B] ">
@@ -150,7 +143,7 @@ function Listing() {
             {/* <select name="" id="">
               <option value="">Toutes les catégories</option>
             </select> */}
-            <select
+            {/* <select
               name=""
               id=""
               value={selectedValue}
@@ -163,7 +156,7 @@ function Listing() {
                   {option}
                 </option>
               ))}
-            </select>
+            </select> */}
           </div>
           {/* filter__location */}
           <div>
@@ -243,7 +236,9 @@ function Listing() {
             <div>
               {/*class="listing__text__top__left" */}
               <div className="flex justify-between items-center mb-3 shrink-0">
-                <h5 className="text-[#EFE7D2] font-bold text-lg">Produits</h5>
+                <h5 className="text-[#EFE7D2] font-bold text-lg">
+                  Etablissements
+                </h5>
                 <span className="text-sm text-[#EFE7D2]">
                   {numberOfProducts} Restaurants
                 </span>
@@ -263,10 +258,9 @@ function Listing() {
                         maxPrice={product.maxPrice}
                         tel={product.tel}
                         address={product.address}
-                        Tags={product.Tags}
-                        category={product.category}
-                        weekdayHours={product.weekdayHours}
-                        weekendHours={product.weekendHours}
+                        Tags={product.tags}
+                        categories={product.categories}
+                        openingHours={product.openingHours}
                       />
                     </li>
                   ))}

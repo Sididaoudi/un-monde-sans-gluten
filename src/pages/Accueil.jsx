@@ -8,11 +8,10 @@ import Services from "../components/Services";
 import Testimonials from "../components/Testimonials";
 import Posts from "../components/Posts";
 import NewsLetter from "../components/NewsLetter";
-import Footer from "../components/Footer";
 
 
 
-function Accueil(id, slug, img) {
+function Accueil() {
  
   return (
     <main>
@@ -22,7 +21,7 @@ function Accueil(id, slug, img) {
       {/* Appel du composant Most popular categories */}
       <MostPopularCategories />
 
-      {/* Appel du composant Services */}
+      {/* Appel du composant Services "les adresses incontournables" */}
       <Services />
 
       {/*Section "Comment ça marche" */}

@@ -239,7 +239,7 @@ function Hero() {
             <ul className="flex flex-wrap gap-5 justify-center ">
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
                 <Link
-                  to={"/listes/?category=Restaurants"}
+                  to={"/listes/?category=restaurant"}
                   className="flex gap-2"
                 >
                   <img
@@ -253,7 +253,7 @@ function Hero() {
 
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
                 <Link
-                  to={"/listes/?category=Boulangeries"}
+                  to={"/listes/?category=boulangerie"}
                   className="flex gap-2"
                 >
                   <img
@@ -269,17 +269,17 @@ function Hero() {
                 <Link to={`/listes/magasins`} className="flex gap-2">
                   <img
                     src={`${import.meta.env.BASE_URL}hero/cat-4.png`}
-                    alt="Restaurant"
+                    alt="Magasins"
                     className="h-5"
                   />
                   Magasins
                 </Link>
               </li>
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
-                <Link to={`/listes/pizzerias`} className="flex gap-2">
+                <Link to={"/listes/?category=pizzeria"} className="flex gap-2">
                   <img
                     src={`${import.meta.env.BASE_URL}hero/pizza.png`}
-                    alt="Restaurant"
+                    alt="pizzeria"
                     className="h-5"
                   />
                   Pizzerias
