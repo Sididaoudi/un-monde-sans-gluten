@@ -1,6 +1,38 @@
-
+import restaurants from "../Data/Restaurants";
+import bakeries from "../Data/Bakeries";
+import hotels from "../Data/Hotels";
+import pizzeria from "../Data/Pizzerias";
+import ProductCard from "../components/ProductCard";
 
 function MostPopularCategories() {
+  let allProducts = [...restaurants, ...bakeries, ...hotels, ...pizzeria];
+
+
+  let allRestaurants = [...restaurants];
+
+  let restaurantDisplay = allRestaurants;
+
+  let numberofRestaurant = restaurantDisplay.length;
+
+
+  let allBakeries = [...bakeries];
+
+  let bakeriesDisplay = allBakeries;
+
+  let numberofBakeries = bakeriesDisplay.length;
+
+
+  let allPizzeria = [...pizzeria];
+
+  let pizzeriaDisplay = allPizzeria;
+
+  let numberofPizzeria = pizzeriaDisplay.length;
+
+  let allHotels = [...hotels];
+
+  let hotelsDisplay = allHotels;
+
+  let numberofHotels = hotelsDisplay.length;
   return (
     <section className=" bg-[#F8F8F7] overflow-hidden py-32 ">
       {/* Div container */}
@@ -22,7 +54,7 @@ function MostPopularCategories() {
             />
             <h5 className="font-bold text-[#323232] mt-5 mb-1">Restaurants</h5>
             <span className="text-sm font-semibold text-[#707070]">
-              10 restaurants
+              {numberofRestaurant}
             </span>
           </div>
           <div className="bg-white shadow-md text-center  rounded-md pt-10 pb-4 ">
@@ -33,7 +65,7 @@ function MostPopularCategories() {
             />
             <h5 className="font-bold text-[#323232] mt-5 mb-1">Boulangeries</h5>
             <span className="text-sm font-semibold text-[#707070]">
-              10 Boulangeries
+              {numberofBakeries}
             </span>
           </div>
 
@@ -57,7 +89,7 @@ function MostPopularCategories() {
             />
             <h5 className="font-bold text-[#323232] mt-5 mb-1">Pizzeria</h5>
             <span className="text-sm font-semibold text-[#707070]">
-              10 Pizzeria
+              {numberofPizzeria}
             </span>
           </div>
 
@@ -69,7 +101,7 @@ function MostPopularCategories() {
             />
             <h5 className="font-bold text-[#323232] mt-5 mb-1">Hôtels</h5>
             <span className="text-sm font-semibold text-[#707070]">
-              10 Hôtels
+              {numberofHotels}
             </span>
           </div>
         </div>

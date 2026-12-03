@@ -14,16 +14,16 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
         hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
+          { open: "12h", close: "15h" },
+          { open: "19h", close: "23h" },
         ],
       },
       {
         label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        days: ["Samedi", "Dimanche"],
+        hours: [{ open: "19h", close: "23h" }],
       },
     ],
     tel: "01.46.22.68.17",
@@ -51,16 +51,13 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
-        ],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+        hours: [{ open: "12h", close: "23h" }],
       },
       {
         label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        days: ["Samedi", "Dimanche"],
+        hours: [{ open: "12h", close: "23h" }],
       },
     ],
     tel: "06.01.40.29.92.40",
@@ -87,15 +84,12 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "09:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
-        ],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+        hours: [{ open: "08h30", close: "14h30" }],
       },
       {
-        label: "Samedi et Dimanche",
-        days: ["Saturday", "Sunday"],
+        label: "Samedi et dimanche",
+        days: ["Samedi", "Dimanche"],
         hours: [],
       },
     ],
@@ -123,19 +117,21 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
-        ],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+        hours: [{ open: "12h", close: "22h" }],
       },
       {
-        label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        label: "Samedi",
+        days: ["Samedi"],
+        hours: [{ open: "12h", close: "22h" }],
+      },
+      {
+        label: "Dimanche",
+        days: ["Dimanche"],
+        hours: [{ open: "19h", close: "21h30" }],
       },
     ],
-    tel: "06.60.95.88.14",
+    tel: "09.84.08.62.77",
     disabledAccess: true,
     instagramUrl: "https://instagram.com",
     img: "Restaurants/Arepado.jpg",
@@ -160,16 +156,19 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
         hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
+          { open: "12h", close: "14h" },
+          { open: "19h", close: "22h30" },
         ],
       },
       {
         label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        days: ["Samedi", "Dimanche"],
+        hours: [
+          { open: "12h", close: "14h30" },
+          { open: "19h", close: "22h30" },
+        ],
       },
     ],
     tel: "01.46.22.68.17",
@@ -197,16 +196,18 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
-        ],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+        hours: [{ open: "19h30", close: "23h" }],
       },
       {
-        label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        label: "Samedi",
+        days: ["Samedi"],
+        hours: [{ open: "19h", close: "23h" }],
+      },
+      {
+        label: "Dimanche",
+        days: ["Dimanche"],
+        hours: [],
       },
     ],
     tel: "01.46.22.68.17",
@@ -233,16 +234,13 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
-        ],
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+        hours: [{ open: "12h", close: "22h30" }],
       },
       {
         label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        days: ["Samedi", "Dimanche"],
+        hours: [{ open: "12h", close: "17h30" }],
       },
     ],
     tel: "01.42.01.03.44",
@@ -270,22 +268,18 @@ const glutenFreeRestaurants = [
     openingHours: [
       {
         label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "11:30", close: "15:30" },
-          { open: "18:30", close: "23:00" },
+        days: [
+          "Lundi",
+          "Mardi",
+          "Mercredi",
+          "Jeudi",
+          "Vendredi",
+          "Samedi",
+          "Dimanche",
         ],
-      },
-      {
-        label: "Samedi",
-        label2: "Fermé le dimanche",
-        days: ["Saturday"],
         hours: [
-          { open: "11:30", close: "16:00" },
-          {
-            open: "18:00",
-            close: "23:00",
-          },
+          { open: "11h", close: "15h" },
+          { open: "18h", close: "23h" },
         ],
       },
     ],
@@ -312,17 +306,17 @@ const glutenFreeRestaurants = [
     maxPrice: 20,
     openingHours: [
       {
-        label: "Du lundi au vendredi",
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        hours: [
-          { open: "12:00", close: "15:00" },
-          { open: "19:00", close: "23:00" },
+        label: "Service en continu",
+        days: [
+          "Lundi",
+          "Mardi",
+          "Mercredi",
+          "Jeudi",
+          "Vendredi",
+          "Samedi",
+          "Dimanche",
         ],
-      },
-      {
-        label: "Samedi et dimanche",
-        days: ["Saturday", "Sunday"],
-        hours: [{ open: "19:00", close: "23:00" }],
+        hours: [{ open: "7h", close: "22h45" }],
       },
     ],
     tel: "04.78.64.09.30",

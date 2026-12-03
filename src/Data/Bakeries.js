@@ -11,11 +11,11 @@ const glutenFreeBakeries = [
     openingHours: [
       {
         label: "Lundi - Samedi",
-        hours: [{ open: "08:30", close: "19:30" }],
+        hours: [{ open: "08h30", close: "19h30" }],
       },
       {
         label: "Dimanche",
-        hours: [{ open: "09:00", close: "18:00" }],
+        hours: [{ open: "09h", close: "18h" }],
       },
     ],
     minPrice: null,
@@ -40,11 +40,11 @@ const glutenFreeBakeries = [
     openingHours: [
       {
         label: "Lundi - Samedi",
-        hours: [{ open: "08:30", close: "19:30" }],
+        hours: [{ open: "08h30", close: "19h30" }],
       },
       {
         label: "Dimanche",
-        hours: [{ open: "09:00", close: "18:00" }],
+        hours: [{ open: "09h00", close: "18h00" }],
       },
     ],
     tel: "01.71.39.35.02",
@@ -68,11 +68,11 @@ const glutenFreeBakeries = [
     openingHours: [
       {
         label: "Lundi - Samedi",
-        hours: [{ open: "08:30", close: "19:30" }],
+        hours: [{ open: "08h30", close: "19h30" }],
       },
       {
         label: "Dimanche",
-        hours: [{ open: "09:00", close: "18:00" }],
+        hours: [{ open: "09h", close: "18h" }],
       },
     ],
     tel: "01.71.39.35.02",
@@ -96,11 +96,11 @@ const glutenFreeBakeries = [
     openingHours: [
       {
         label: "Lundi - Samedi",
-        hours: [{ open: "08:30", close: "19:30" }],
+        hours: [{ open: "08h30", close: "19h30" }],
       },
       {
         label: "Dimanche",
-        hours: [{ open: "09:00", close: "18:00" }],
+        hours: [{ open: "09h00", close: "18h00" }],
       },
     ],
     minPrice: null,

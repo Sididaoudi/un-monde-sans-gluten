@@ -37,6 +37,7 @@ function ProductCard({
   Tags,
   logoCategory,
   openingHours,
+
 }) {
   return (
     <article className="  w-full flex flex-col h-full bg-white shadow-xl overflow-hidden rounded-sm  ">
@@ -128,26 +129,34 @@ function ProductCard({
               <FaMapMarkerAlt className="w-4 h-4 text-[#A8A8A8]" /> {address} -{" "}
               {city}
             </span>
-            {/* {currentRestaurant.minPrice} - {currentRestaurant.maxPrice}€ */}
           </li>
 
-          <li className="text-base text-black flex items-center">
-            Semaine :{" "}
-            {openingHours.map((hour) =>
-              hour.hours.map((hour) => (
-                <span key={hour.open} className="flex mt-2">
-                  {hour.open.replace(":00", "h")} à{" "}
-                  {hour.close.replace(":00", "h")}
-                </span>
-              )),
-            )}
-            {open}
-          </li>
+          {/* <li>
+            Heures d'ouverture
+            {openingHours.map((openingHours) =>  openingHours.days
 
-          <li className="text-base text-black flex items-center">
-            Week-end : {openingHours.map((hour) => hour.open)?.join(" / ")}
-            {open}
-          </li>
+                      //deuxième map = parcourir individuellement les jours contenus dans "days"
+                      .map((days) =>
+                        openingHours.hours.length > 0 ? (
+                          <li key={days} className="flex flex-col">
+                            {days} :
+                            <div className="flex flex-col gap-2">
+                              {openingHours.hours.map((hour) => (
+                                <div>
+                                  {hour.open} - {hour.close}
+                                </div>
+                              ))}
+                            </div>
+                          </li>
+                        ) : (
+                          <li key={days}>{days} : Fermé</li>
+                        ),
+                      ),
+                )
+            }
+          </li> */}
+
+          
         </ul>
       </div>
 
@@ -159,7 +168,9 @@ function ProductCard({
             src={`${import.meta.env.BASE_URL}listing/list_small_icon-1.png`}
             alt="icone restaurant"
           />
-          <span className="font-bold text-black text-sm ">{categories}</span>
+          <span className="font-bold text-black text-sm ">
+            {categories.join(" ")}
+          </span>
         </div>
         {/*class="listing__item__text__info__right" */}
         <div className="text-xs font-bold pt-1 text-[#50D437] ">Ouvert</div>

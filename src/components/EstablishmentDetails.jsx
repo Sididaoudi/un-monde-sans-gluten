@@ -146,24 +146,31 @@ function EstablishmentDetails() {
               <h3 className="font-medium leading-[1.2] text-base">
                 Heures d'ouverture
               </h3>
-
               <ul className="flex flex-col gap-2">
-                {currentProduct.openingHours.map((label) => (
-                  <li key={label.label} className="mt-2">
-                    {label.label}
+                {currentProduct.openingHours // d'abord je parcours les groupes d'horaires
 
-                    {label.hours.length > 0 ? (
-                      label.hours.map((hour) => (
-                        <span key={hour.open} className="flex mt-2">
-                          {hour.open.replace(":00", "h")} à{" "}
-                          {hour.close.replace(":00", "h")}
-                        </span>
-                      ))
-                    ) : (
-                      <span> Fermé</span>
-                    )}
-                  </li>
-                ))}
+                  // premier map = parcourir les groupes d'horaires de openingHours
+                  .map((openingHours) =>
+                    openingHours.days
+
+                      //deuxième map = parcourir individuellement les jours contenus dans "days"
+                      .map((days) =>
+                        openingHours.hours.length > 0 ? (
+                          <li key={days} className="flex flex-col">
+                            {days} :
+                            <div className="flex flex-col gap-2">
+                              {openingHours.hours.map((hour) => (
+                                <div>
+                                  {hour.open} - {hour.close}
+                                </div>
+                              ))}
+                            </div>
+                          </li>
+                        ) : (
+                          <li key={days}>{days} : Fermé</li>
+                        ),
+                      ),
+                  )}
               </ul>
             </div>
           </div>
@@ -191,45 +198,6 @@ function EstablishmentDetails() {
           <p>{currentProduct.about}</p>
         </Container>
       </section>
-
-      {/* <section>
-        <Container>
-          <h2 className="font-extrabold leading-[1.3] text-xl mb-4">
-            {reviewsForCurrentEstablishment.length} avis
-          </h2>
-          <ul className="flex flex-col gap-5 ">
-            {reviewsForCurrentEstablishment.map((review) => (
-              <li key={review.id}>
-                <article className="flex flex-col gap-3 border-b-[0.0625rem] border-solid border-[#d8d9db]  w-full">
-                  <div className="flex items-center gap-2">
-                    <div className="shrink-0 w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center">
-                      {review.firstName.substring(0, 1)}
-                    </div>
-                    <h3> {review.firstName}</h3>
-                  </div>
-
-                  <div className="flex items-center gap-2 ">
-                    <div className="flex space-x-1">
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <div key={i} className="">
-                          {i < review.note ? (
-                            <FaStar className="text-[#da3743]" />
-                          ) : (
-                            <CiStar className="text-[#77797e]" />
-                          )}
-                        </div>
-                      ))}
-                    </div>
-
-                    <p>Publié le {review.reviewDate}</p>
-                  </div>
-                  <p className="leading-[24px]">{review.review}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section> */}
     </main>
   );
 }

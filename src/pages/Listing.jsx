@@ -99,8 +99,6 @@ function Listing() {
     );
   }
 
-     console.log(paramsCategory); // affiche null
-     console.log(productsDisplay); // affiche (21)
 
 
   // compte le nombre de restaurants boulangeries etc...
@@ -240,7 +238,7 @@ function Listing() {
                   Etablissements
                 </h5>
                 <span className="text-sm text-[#EFE7D2]">
-                  {numberOfProducts} Restaurants
+                  {numberOfProducts} {paramsCategory}
                 </span>
               </div>
               {/* Zone scrollable uniquement pour les cartes */}
