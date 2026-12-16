@@ -10,11 +10,11 @@ const glutenFreeBakeries = [
     zipCode: "75011",
     openingHours: [
       {
-        label: "Lundi - Samedi",
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
         hours: [{ open: "08h30", close: "19h30" }],
       },
       {
-        label: "Dimanche",
+        days: ["Dimanche"],
         hours: [{ open: "09h", close: "18h" }],
       },
     ],
@@ -32,18 +32,18 @@ const glutenFreeBakeries = [
   {
     id: 8,
     name: "Maison plume patisserie",
-    slug: "maisonplume-patisserie",
+    slug: "maison-plume-patisserie",
     address: "61 rue Charlot",
     city: "Paris",
     zipCode: "75003",
     website: "https://maisonplume-patisserie.com/",
     openingHours: [
       {
-        label: "Lundi - Samedi",
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
         hours: [{ open: "08h30", close: "19h30" }],
       },
       {
-        label: "Dimanche",
+        days: ["Dimanche"],
         hours: [{ open: "09h00", close: "18h00" }],
       },
     ],
@@ -67,11 +67,11 @@ const glutenFreeBakeries = [
     website: "https://joandnanacakes.com/",
     openingHours: [
       {
-        label: "Lundi - Samedi",
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
         hours: [{ open: "08h30", close: "19h30" }],
       },
       {
-        label: "Dimanche",
+        days: ["Dimanche"],
         hours: [{ open: "09h", close: "18h" }],
       },
     ],
@@ -95,11 +95,11 @@ const glutenFreeBakeries = [
     website: "https://noglu.fr/",
     openingHours: [
       {
-        label: "Lundi - Samedi",
+        days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
         hours: [{ open: "08h30", close: "19h30" }],
       },
       {
-        label: "Dimanche",
+        days: ["Dimanche"],
         hours: [{ open: "09h00", close: "18h00" }],
       },
     ],

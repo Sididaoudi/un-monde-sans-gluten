@@ -5,6 +5,7 @@ import restaurants from "../Data/Restaurants";
 import bakeries from "../Data/Bakeries";
 import pizzerias from "../Data/Pizzerias";
 import hotels from "../Data/Hotels";
+import stores from "../Data/Stores";
 import Container from "../components/Container";
 import { FaArrowRight } from "react-icons/fa";
 import { LuMapPin } from "react-icons/lu";
@@ -37,7 +38,7 @@ function EstablishmentDetails() {
         à l'ID qui se trouve dans l'URL
     */
 
-  let allProducts = [...restaurants, ...bakeries, ...pizzerias, ...hotels];
+  let allProducts = [...restaurants, ...bakeries, ...pizzerias, ...hotels, ...stores];
 
   // find = son seul rôle est de chercher un élément dans un tableau.
   let currentProduct = allProducts.find(
@@ -144,9 +145,9 @@ function EstablishmentDetails() {
             {/*Fin de la Div localisation. */}
             <div className="lg:col-start-1 lg:row-start-1 p-3  rounded-md border border-gray-200 gap-4">
               <h3 className="font-medium leading-[1.2] text-base">
-                Heures d'ouverture
+                Horaires d'ouverture
               </h3>
-              <ul className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-6">
                 {currentProduct.openingHours // d'abord je parcours les groupes d'horaires
 
                   // premier map = parcourir les groupes d'horaires de openingHours
@@ -156,11 +157,14 @@ function EstablishmentDetails() {
                       //deuxième map = parcourir individuellement les jours contenus dans "days"
                       .map((days) =>
                         openingHours.hours.length > 0 ? (
-                          <li key={days} className="flex flex-col">
-                            {days} :
-                            <div className="flex flex-col gap-2">
+                          <li
+                            key={days}
+                            className="flex justify-between mt-3 items-center"
+                          >
+                            <span className="font-bold">{days}</span> 
+                            <div className="flex flex-col">
                               {openingHours.hours.map((hour) => (
-                                <div>
+                                <div key={hour}>
                                   {hour.open} - {hour.close}
                                 </div>
                               ))}
@@ -179,14 +183,16 @@ function EstablishmentDetails() {
 
       <section className="flex">
         <Container>
-          <h2 className="font-extrabold leading-[1.3] text-xl mb-4">Menu</h2>
-          <p>
+          {/* <h2 className="font-extrabold leading-[1.3] text-xl mb-4">Menu</h2> */}
+          {/* <p>
             {currentProduct.menuUrl && (
               <a href={currentProduct.menuUrl} target="_blank" rel="noreferrer">
                 Consulter la carte
               </a>
             )}
-          </p>
+          </p> */}
+
+          {/* <p>Test</p> */}
         </Container>
       </section>
 

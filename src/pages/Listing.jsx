@@ -4,123 +4,49 @@ import restaurants from "../Data/Restaurants";
 import bakeries from "../Data/Bakeries";
 import hotels from "../Data/Hotels";
 import pizzeria from "../Data/Pizzerias";
+import stores from "../Data/Stores";
 import ProductCard from "../components/ProductCard";
-import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 // la map 
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup} from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { Slider } from "radix-ui";
 
 import { FaFilter } from "react-icons/fa";
 
-import { Scrollbar } from "react-scrollbars-custom";
-
-// Listing affiche une liste d'établissements sous forme de cartes.
-
-function Listing() {
-  /**
-   * Etape 1 : dans Hero je clique sur un des liens "restaurants" "boulangeries" etc...
-   *
-   * Etape 2 : je créer un grand tableau qui prends toutes mes données
-   *
-   * Etape 3 :
-   *
-   */
   // je créer ma variable allProducts qui prends comme valeur toutes mes données
 
-  let allProducts = [...restaurants, ...bakeries, ...hotels, ...pizzeria];
+  const allProducts = [...restaurants, ...bakeries, ...hotels, ...pizzeria, ...stores];
 
-  /*
-        J'utilise params l'outil qui permet de lire
-
-        l'URL actuelle et de récupérer l'ID du produit sur lequel 
-
-        je me trouve
-
-        J'ai ma variable restaurantsFilteredByCities qui 
-
-    représente mon tableau restaurants :
-
-    J'applique le filtre par ville grâce à la donnée reçue
-
-    dans params.city
-    */
-
-  /*
-    variable unique qui contiendra les données à afficher, boulangeries ou restaurants ou peu importe
-  */
-
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  /*
-  Si l'utilisateur arrive sur la page globale des listes (sans ville dans l'URL), le paramètre de ville est indéfini. 
-  
-  Comparer la ville d'un restaurant à une donnée inexistante renvoie un résultat faux pour tous les éléments et vide totalement ta liste. Il 
-  
-  faut conditionner le filtre : s'il y a une ville dans l'URL, tu me filtres le tableau ; s'il n'y en a pas, tu conserves tous les restaurants.
-  */
-
-  /*
-    Si le paramètre de catégorie existe dans l'URL, tu ne 
-    
-    gardes dans ton tableau que les établissements de 
-    
-    cette catégorie.
-
-  */
+function Listing() {
+  const [searchParams] = useSearchParams();
+  const paramsCity = searchParams.get("city");
+  const paramsCategory = searchParams.get("categories"); // ici mettre "categories" comme dans l'URL
 
   let productsDisplay = allProducts; // variable productsDisplay, elle contient tous les produits (restaurants, pizzeria etc...)
 
-  let paramsCity = searchParams.get("city");
-  let paramsCategory = searchParams.get("category"); // ici mettre "category" comme dans l'URL
-
-  // filter = crée un nouveau tableau contenant uniquement les éléments qui respectent la condition.
-  if (paramsCategory) {
     // si le paramètre category existe, si la catégorie existe
     productsDisplay = allProducts.filter(
       // je parcours mon tableau qui contient tous les établissements afin de ne conserver que ceux qui correspondent à la catégorie recherchée.
       (
         product, // product représente l'établissement que filter() est en train d'examiner.
       ) =>
-        // pour chaque "produit", je "prends" la propriété "catégories" qui se trouve dans "product" et je lui demande de vérifier si "productDisplay" est inclus
-        // dans la propriété "catégories"
-        // product.categories : représente le tableau des catégories associées à cet établissement. Un établissement peut avoir plusieurs catégories.
-        product.categories.includes(paramsCategory),
+        (product.categories.includes(paramsCategory) || !paramsCategory) &&
+        (!paramsCity ||
+          product.city.toLowerCase() === paramsCity.toLowerCase()),
+      // je conserve l'établissement si sa catégorie correspond à celle demandée OU si aucune catégorie n'a été demandée.
     ); // ici "paramsCategory" car la catégorie affichée corresponde toujours à celle demandée dans l'URL
-  }
-
-  // filtre le résultat précédent par ville
-  if (paramsCity) {
-    productsDisplay = productsDisplay.filter(
-      (product) =>
-        product.city.toLowerCase() === paramsCity.toLocaleLowerCase(),
-    );
-  }
-
 
 
   // compte le nombre de restaurants boulangeries etc...
-  let numberOfProducts = productsDisplay.length;
-
-  // affiche les catégories des différents tableaux
-  let allCategories = [...restaurants, ...bakeries];
-
-  const [selectedValue, setSelectedValue] = useState("");
-
-  // extrait uniquement les catégories
-  // let listCategories = allCategories.map((option) =>
-  //   option.category.toLowerCase(),
-  // );
-
-  // let categoriesWithoutDuplicate = [...new Set(listCategories)];
+  const numberOfProducts = productsDisplay.length;
 
   return (
-    <section className=" mt-[160px]  h-[calc(100vh-160px)] bg-[#0B0C0B] ">
+    <section className=" mt-[160px] lg:min-h-[calc(100vh-160px)] bg-[#0B0C0B] ">
       {/*Div container */}
-      <div className=" z-10 h-full   grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-12  mx-auto">
-        <aside className="col-span-2 w-full p-5 h-full bg-[#FAFAFA] flex flex-col gap-4">
+      <div className=" z-10 lg:h-full  grid grid-cols-1 lg:grid-cols-12  mx-auto  gap-4">
+        <aside className="col-span-1 lg:col-span-2  w-full p-5 h-full bg-[#FAFAFA] flex flex-col gap-4 ">
           {/*filter__title */}
           <div className="flex gap-2 align-middle">
             <FaFilter />
@@ -136,26 +62,7 @@ function Listing() {
               className="border-b-2 border-solid border-[#f7f7f7] focus:outline-none focus:border-transparent"
             />
           </div>
-          {/* filter__select */}
-          <div>
-            {/* <select name="" id="">
-              <option value="">Toutes les catégories</option>
-            </select> */}
-            {/* <select
-              name=""
-              id=""
-              value={selectedValue}
-              onChange={(e) => setSelectedValue(e.target.value)}
-              className="border-b border-gray-200 h-14 md:border-l  cursor-pointer md:flex-1 flex focus:outline"
-            >
-              <option value="">Toutes les catégories</option>
-              {categoriesWithoutDuplicate.map((option) => (
-                <option key={option.id} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select> */}
-          </div>
+
           {/* filter__location */}
           <div>
             <input
@@ -203,11 +110,11 @@ function Listing() {
           {/*filter__tags */}
           <div className="flex flex-col gap-3">
             <h6>Tags</h6>
-            <label htmlFor="checkbox" id="smoking" className="flex gap-4">
+            <label htmlFor="wifi" id="wifi" className="flex gap-4">
               <input type="checkbox" />
               Wifi gratuit
             </label>
-            <label htmlFor="checkbox" id="smoking" className="flex gap-4">
+            <label htmlFor="best-rates" id="best-rates" className="flex gap-4">
               <input type="checkbox" />
               Les mieux notés
             </label>
@@ -225,50 +132,48 @@ function Listing() {
         </aside>
 
         {/* 2. Colonne centrale : Titre fixe + Liste scrollable */}
-        <Scrollbar
+        <div
           style={{ width: "100%", height: "100%" }}
-          className="col-span-7 h-full "
+          className="lg:col-span-7 col-span-1 h-full "
         >
-          <section className=" flex flex-col bg-[#0B0C0B] p-4">
+          <section className=" flex flex-col lg:h-full lg:min-h-0 bg-[#0B0C0B] p-4">
             {/* Titre fixe qui ne bouge pas */}
-            <div>
-              {/*class="listing__text__top__left" */}
-              <div className="flex justify-between items-center mb-3 shrink-0">
-                <h5 className="text-[#EFE7D2] font-bold text-lg">
-                  Etablissements
-                </h5>
-                <span className="text-sm text-[#EFE7D2]">
-                  {numberOfProducts} {paramsCategory}
-                </span>
-              </div>
-              {/* Zone scrollable uniquement pour les cartes */}
-              <div className="flex-1 overflow-y-auto pr-2">
-                <ul className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 cursor-pointer">
-                  {productsDisplay.map((product) => (
-                    <li key={product.slug}>
-                      <ProductCard
-                        id={product.id}
-                        slug={product.slug}
-                        img={product.img}
-                        name={product.name}
-                        logoCategory={product.logoCategory}
-                        minPrice={product.minPrice}
-                        maxPrice={product.maxPrice}
-                        tel={product.tel}
-                        address={product.address}
-                        Tags={product.tags}
-                        categories={product.categories}
-                        openingHours={product.openingHours}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/*class="listing__text__top__left" */}
+            <div className="flex justify-between items-center mb-3 shrink-0">
+              <h5 className="text-[#EFE7D2] font-bold text-lg">
+                Etablissements
+              </h5>
+              <span className="text-sm text-[#EFE7D2]">
+                {numberOfProducts} {paramsCategory}
+              </span>
+            </div>
+            {/* Zone scrollable uniquement pour les cartes */}
+            <div className="flex-1 lg:overflow-y-auto pr-2 lg:min-h-0 ">
+              <ul className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 cursor-pointer">
+                {productsDisplay.map((product) => (
+                  <li key={product.slug}>
+                    <ProductCard
+                      id={product.id}
+                      slug={product.slug}
+                      img={product.img}
+                      name={product.name}
+                      logoCategory={product.logoCategory}
+                      minPrice={product.minPrice}
+                      maxPrice={product.maxPrice}
+                      tel={product.tel}
+                      address={product.address}
+                      tags={product.tags}
+                      categories={product.categories}
+                      openingHours={product.openingHours}
+                    />
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
-        </Scrollbar>
+        </div>
 
-        <div className="border-2  w-full h-full border-blue-300 col-span-3">
+        <div className="border-2  w-full h-[400px] lg:h-full border-blue-300 col-span-1 lg:col-span-3">
           <MapContainer
             className="h-full w-full"
             center={[48.8795507, 2.294822]}
@@ -288,11 +193,6 @@ function Listing() {
                 <Popup>{restaurant.name}</Popup>
               </Marker>
             ))}
-            <Marker position={[51.505, -0.09]}>
-              <Popup>
-                A pretty CSS3 popup. <br /> Easily customizable.
-              </Popup>
-            </Marker>
           </MapContainer>
         </div>
       </div>

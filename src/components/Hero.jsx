@@ -10,23 +10,20 @@ import heroBg from "../assets/hero/hero-bg.jpg"; // import de l'image
 // Etape 1 : j'importe la liste des restaurants
 import restaurants from "../Data/Restaurants";
 import bakeries from "../Data/Bakeries";
+import hotels from "../Data/Hotels";
+import pizzerias from "../Data/Pizzerias";
 
 
 function Hero() {
   // Etape 2:  je déclare ma variable searchWord qui va changer, elle va stocker le mot que je vais écrire, au début ma variable est vide
   const [searchWord, setSearchWord] = useState(""); // Il se met à jour en direct, mais il ne modifie pas la liste des restaurants affichés
 
-  // Etape 3 : je copie mon tableau restaurants pour ne pas manipuler directement mon tableau
-  let allRestaurants = [...restaurants];
-
-  // je copie mon tableau pour ne pas manipuler directement mon tableau
-  let allBakeries = [...bakeries];
 
   /*
     Je créer un grand tableau qui prends toutes mes données
   */
   
-  let allProducts = [...restaurants, ...bakeries];
+  let allProducts = [...restaurants, ...bakeries, ...hotels, ...pizzerias];
   
   // je filtre mon grand tableau pour
 
@@ -189,7 +186,7 @@ function Hero() {
                   {listProducts.map((result) => (
                     <li key={result.id}>
                       <Link
-                        to={`/${result.category}/${result.id}/${result.slug}`}
+                        to={`/${result.categories}/${result.id}/${result.slug}`}
                         className="flex w-full hover:text-creme"
                       >
                         {result.name}
@@ -239,7 +236,7 @@ function Hero() {
             <ul className="flex flex-wrap gap-5 justify-center ">
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
                 <Link
-                  to={"/listes/?category=restaurant"}
+                  to={"/listes/?categories=restaurant"}
                   className="flex gap-2"
                 >
                   <img
@@ -253,7 +250,7 @@ function Hero() {
 
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
                 <Link
-                  to={"/listes/?category=boulangerie"}
+                  to={"/listes/?categories=boulangerie"}
                   className="flex gap-2"
                 >
                   <img
@@ -266,7 +263,10 @@ function Hero() {
               </li>
 
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
-                <Link to={`/listes/magasins`} className="flex gap-2">
+                <Link
+                  to={"/listes/?categories=magasins"}
+                  className="flex gap-2"
+                >
                   <img
                     src={`${import.meta.env.BASE_URL}hero/cat-4.png`}
                     alt="Magasins"
@@ -276,7 +276,10 @@ function Hero() {
                 </Link>
               </li>
               <li className="px-4 py-2 inline-flex border border-solid  text-white gap-2 hover:text-creme">
-                <Link to={"/listes/?category=pizzeria"} className="flex gap-2">
+                <Link
+                  to={"/listes/?categories=pizzeria"}
+                  className="flex gap-2"
+                >
                   <img
                     src={`${import.meta.env.BASE_URL}hero/pizza.png`}
                     alt="pizzeria"
