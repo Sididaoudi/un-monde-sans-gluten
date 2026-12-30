@@ -65,6 +65,7 @@ const glutenFreeRestaurants = [
     instagramUrl: "https://instagram.com",
     img: "Restaurants/Tasca.jpg",
     tags: "Populaire",
+    services: ["Free wifi", "terrasse"],
     logoCategory: "listing/list_icon-4.png",
     categories: ["restaurant", "pizzeria"],
     latitude: 48.85386821849654,

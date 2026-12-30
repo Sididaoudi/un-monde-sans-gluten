@@ -6,6 +6,7 @@ import hotels from "../Data/Hotels";
 import pizzeria from "../Data/Pizzerias";
 import stores from "../Data/Stores";
 import ProductCard from "../components/ProductCard";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 // la map 
@@ -24,23 +25,71 @@ function Listing() {
   const paramsCity = searchParams.get("city");
   const paramsCategory = searchParams.get("categories"); // ici mettre "categories" comme dans l'URL
 
+  // select par ville, donc pour remplir le select, il faut que je récupère toutes les villes qui existent dans mon fichier
+  const [selectedCity, setSelectedCity] = useState("");
   let productsDisplay = allProducts; // variable productsDisplay, elle contient tous les produits (restaurants, pizzeria etc...)
 
-    // si le paramètre category existe, si la catégorie existe
-    productsDisplay = allProducts.filter(
-      // je parcours mon tableau qui contient tous les établissements afin de ne conserver que ceux qui correspondent à la catégorie recherchée.
-      (
-        product, // product représente l'établissement que filter() est en train d'examiner.
-      ) =>
-        (product.categories.includes(paramsCategory) || !paramsCategory) &&
-        (!paramsCity ||
-          product.city.toLowerCase() === paramsCity.toLowerCase()),
-      // je conserve l'établissement si sa catégorie correspond à celle demandée OU si aucune catégorie n'a été demandée.
-    ); // ici "paramsCategory" car la catégorie affichée corresponde toujours à celle demandée dans l'URL
+  // si le paramètre category existe, si la catégorie existe
+  productsDisplay = allProducts.filter(
+    // je parcours mon tableau qui contient tous les établissements afin de ne conserver que ceux qui correspondent à la catégorie recherchée.
+    (
+      product, // product représente l'établissement que filter() est en train d'examiner.
+    ) =>
+      (product.categories.includes(paramsCategory) || !paramsCategory) &&
+      ((paramsCity || selectedCity).toLowerCase() ===
+        product.city.toLowerCase() ||
+        (!paramsCity && !selectedCity)),
+  );
 
+  // // je récupère toutes les villes qui existent dans mon fichier, avec filtre je pense
+  // const cityOptions = allProducts.filter((product) => product.city.toLowerCase() );
+
+  // Extraire uniquement la propriété city de chaque objet de mon tableau : map
+  const cities = allProducts.map((city) => city.city); // cities = noms originaux avec majuscules et accents
+
+  // Nettoyer chaque nom de ville (enlever les espaces inutiles autour et uniformiser les majuscules/minuscules si tes données ne sont pas strictes).
+  const citiesOptions = cities.map((city) => city.toLowerCase().trim()); // citiesOptions les mêmes villes, mais nettoyées et uniformisées.
+
+  // Retirer les doublons
+  const cityWithtoutDuplicates = [...new Set(citiesOptions)];
+
+  // Set vide avant le filtrage
+  const mySet = new Set();
+
+  const optionsCities = cities.filter((city, index) => {
+    if (mySet.has(citiesOptions[index])) return false; // Vérifier si la ville normalisée existe déjà avec mySet.has(...).
+    // Si elle existe déjà : retourner false pour éléminer le doublon
+
+    // Si elle n'existe pas : l'ajouter avec mySet.add(...)
+    mySet.add(citiesOptions[index]);
+
+    return true;
+    // retourner true pour conserver la ville originale
+  });
+
+  // Remettre au propre l'affichage si nécessaire (par exemple, remettre la première lettre en majuscule) et trier par ordre alphabétique
+  // const optionsCities = cityWithtoutDuplicates.sort((a, b) => a.localeCompare(b, "fr"));
 
   // compte le nombre de restaurants boulangeries etc...
   const numberOfProducts = productsDisplay.length;
+
+  // filtre par ville, nom et services
+
+  const [city, setCity] = useState("");
+  const [name, setName] = useState("");
+  const [services, setServices] = useState([]);
+
+  productsDisplay = allProducts.filter(
+    (product) =>
+      // Si aucune ville n'as été chosiie
+      // OU une ville a été choisie
+      (!city || product.city.toLowerCase().includes(city.toLowerCase())) &&
+      // aucun nom n'a été saisi OU
+      (!name || product.name.toLowerCase().includes(name.toLowerCase())) &&
+      // aucun service n'a été sélectionné OU
+      (!services.length ||
+        services.some((service) => product.services.includes(service))),
+  );
 
   return (
     <section className=" mt-[160px] lg:min-h-[calc(100vh-160px)] bg-[#0B0C0B] ">
@@ -57,6 +106,8 @@ function Listing() {
             <input
               type="search"
               name=""
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               placeholder="votre recherche"
               id=""
               className="border-b-2 border-solid border-[#f7f7f7] focus:outline-none focus:border-transparent"
@@ -67,10 +118,31 @@ function Listing() {
           <div>
             <input
               type="text"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
               placeholder="Ville"
               className="border-b-2 border-solid border-[#f7f7f7] focus:outline-none focus:border-transparent"
             />
           </div>
+
+          <label>
+            <select
+              name=""
+              id=""
+              value={selectedCity}
+              onChange={(e) => setSelectedCity(e.target.value)}
+            >
+              <option value={""}>Choisissez une ville</option>
+              {
+                // je parcours mon tableau optionsCities avec map
+                optionsCities.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
 
           <div className="relative flex items-center w-full">
             <Slider.Root className="relative flex items-center select-none touch-none w-full h-5">
